@@ -54,6 +54,43 @@ export const getTrips = async (): Promise<Trip[]> => {
   }
 };
 
+/**
+ * Fetches a single trip's name and hotels by ID.
+ * Used by the public badge page (QR scan) so it always shows the hotels
+ * assigned to the pilgrim's actual trip instead of hard-coded defaults.
+ */
+export const getTripHotelsById = async (
+  tripId?: string,
+): Promise<{
+  name?: string;
+  makkahHotel?: string;
+  madinahHotel?: string;
+} | null> => {
+  if (!tripId || !isSupabaseConfigured()) return null;
+
+  try {
+    const { data, error } = await supabase
+      .from("trips")
+      .select("name, makkah_hotel, madinah_hotel")
+      .eq("id", tripId)
+      .maybeSingle();
+
+    if (error || !data) {
+      if (error) console.warn("Could not fetch trip hotels:", error);
+      return null;
+    }
+
+    return {
+      name: data.name || undefined,
+      makkahHotel: data.makkah_hotel?.trim() || undefined,
+      madinahHotel: data.madinah_hotel?.trim() || undefined,
+    };
+  } catch (err) {
+    console.warn("Error fetching trip hotels:", err);
+    return null;
+  }
+};
+
 export const createTrip = async (
   tripData: Omit<Trip, "id">,
 ): Promise<Trip | null> => {

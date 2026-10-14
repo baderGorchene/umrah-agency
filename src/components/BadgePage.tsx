@@ -17,6 +17,7 @@ import { findGeneratedBadgeByCode } from "../services/generatedBadgesService";
 import { getPilgrimByUniqueCode } from "../services/pilgrimsService";
 import { getAgencySettings } from "../services/agencyService";
 import { getStaff } from "../services/staffService";
+import { getTripHotelsById } from "../services/tripsService";
 import { DEFAULT_AVATAR_URL } from "../types";
 import { useTranslation } from "react-i18next";
 
@@ -207,6 +208,17 @@ export const BadgePage: React.FC = () => {
             ? JSON.parse(storedRecord.payload)
             : storedRecord.payload || {};
 
+        // Resolve hotels from the pilgrim's CURRENT trip (source of truth).
+        // The locally stored badge record may be stale (e.g. pilgrim moved trips).
+        let liveTripId: string | undefined = storedRecord.tripId;
+        try {
+          const livePilgrim = await getPilgrimByUniqueCode(searchCode);
+          if (livePilgrim?.tripId) liveTripId = livePilgrim.tripId;
+        } catch (e) {
+          console.warn("Could not resolve live pilgrim trip:", e);
+        }
+        const liveTrip = await getTripHotelsById(liveTripId);
+
         const avatar = resolvePilgrimAvatarFromAnySource(
           searchCode,
           payload.passportNumber || storedRecord.uniqueCode,
@@ -225,10 +237,13 @@ export const BadgePage: React.FC = () => {
           passportNumber: payload.passportNumber || "",
           birthDate: payload.birthDate || "",
           tripName:
-            storedRecord.tripName || payload.tripName || "رحلة العمرة المباركة",
-          makkahHotel: payload.makkahHotel || "فندق الماسة — مكة المكرمة",
+            liveTrip?.name ||
+            storedRecord.tripName ||
+            payload.tripName ||
+            "رحلة العمرة المباركة",
+          makkahHotel: liveTrip?.makkahHotel || payload.makkahHotel || undefined,
           madinahHotel:
-            payload.madinahHotel || "فندق الكيان العالمي — المدينة المنورة",
+            liveTrip?.madinahHotel || payload.madinahHotel || undefined,
           accompanistName: storedRecord.guide1Name || defaultAccompanistName,
           accompanistPhone: storedRecord.guide1Phone || defaultAccompanistPhone,
           accompanistRole: defaultAccompanistRole,
@@ -258,6 +273,8 @@ export const BadgePage: React.FC = () => {
             console.warn("Could not query staff list:", e);
           }
 
+          const trip = await getTripHotelsById(pilgrim.tripId);
+
           const avatar = resolvePilgrimAvatarFromAnySource(
             searchCode,
             pilgrim.passportNumber,
@@ -275,8 +292,8 @@ export const BadgePage: React.FC = () => {
             passportNumber: pilgrim.passportNumber || "",
             birthDate: pilgrim.birthDate || "",
             tripName: pilgrim.tripName || "رحلة العمرة المباركة",
-            makkahHotel: "فندق الماسة — مكة المكرمة",
-            madinahHotel: "فندق الكيان العالمي — المدينة المنورة",
+            makkahHotel: trip?.makkahHotel,
+            madinahHotel: trip?.madinahHotel,
             avatarUrl: avatar,
             accompanistName: defaultAccompanistName,
             accompanistPhone: defaultAccompanistPhone,
