@@ -2,9 +2,6 @@ import React, { useState, useRef, useEffect } from "react";
 import {
   Plus,
   Search,
-  Eye,
-  EyeOff,
-  Copy,
   Edit,
   Trash2,
   Sparkles,
@@ -113,10 +110,6 @@ export const PilgrimsView: React.FC<PilgrimsViewProps> = ({
   const { t } = useTranslation();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedTripFilter, setSelectedTripFilter] = useState("ALL");
-  const [revealedCodes, setRevealedCodes] = useState<Record<string, boolean>>(
-    {},
-  );
-  const [copiedCodeId, setCopiedCodeId] = useState<string | null>(null);
 
   // Edit / Delete states
   const [editingPilgrim, setEditingPilgrim] = useState<Pilgrim | null>(null);
@@ -205,16 +198,6 @@ export const PilgrimsView: React.FC<PilgrimsViewProps> = ({
     } finally {
       setIsUploadingAvatar(false);
     }
-  };
-
-  const toggleRevealCode = (id: string) => {
-    setRevealedCodes((prev) => ({ ...prev, [id]: !prev[id] }));
-  };
-
-  const handleCopyCode = (id: string, code: string) => {
-    navigator.clipboard.writeText(code);
-    setCopiedCodeId(id);
-    setTimeout(() => setCopiedCodeId(null), 2000);
   };
 
   const generateUniqueCode = () => {
@@ -708,9 +691,6 @@ export const PilgrimsView: React.FC<PilgrimsViewProps> = ({
                   {t("pilgrims.table_header_unpaid_amount")}
                 </th>
                 <th className="py-3.5 px-6 text-center">
-                  {t("pilgrims.table_header_code")}
-                </th>
-                <th className="py-3.5 px-6 text-center">
                   {t("pilgrims.table_header_status")}
                 </th>
                 <th className="py-3.5 px-6 text-end">
@@ -721,17 +701,12 @@ export const PilgrimsView: React.FC<PilgrimsViewProps> = ({
             <tbody className="divide-y divide-slate-100 text-xs">
               {filteredPilgrims.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="py-8 text-center text-slate-400">
+                  <td colSpan={6} className="py-8 text-center text-slate-400">
                     {t("pilgrims.no_pilgrims")}
                   </td>
                 </tr>
               ) : (
                 filteredPilgrims.map((p) => {
-                  const isRevealed = revealedCodes[p.id];
-                  const codeDisplay = isRevealed
-                    ? p.uniqueCode
-                    : p.uniqueCode.slice(0, 4) + "••••";
-
                   return (
                     <tr
                       key={p.id}
@@ -803,40 +778,6 @@ export const PilgrimsView: React.FC<PilgrimsViewProps> = ({
                         </span>
                       </td>
 
-                      {/* Code Unique */}
-                      <td className="py-4 px-6 text-center">
-                        <div className="inline-flex items-center gap-2 bg-slate-50 border border-slate-200/80 px-2.5 py-1 rounded-md font-mono text-xs font-bold text-slate-800">
-                          <span>{codeDisplay}</span>
-                          <button
-                            onClick={() => toggleRevealCode(p.id)}
-                            title={
-                              isRevealed
-                                ? t("staff.reveal.hide")
-                                : t("staff.reveal.show")
-                            }
-                            className="text-slate-400 hover:text-slate-700 transition-colors p-0.5"
-                          >
-                            {isRevealed ? (
-                              <EyeOff className="w-3.5 h-3.5" />
-                            ) : (
-                              <Eye className="w-3.5 h-3.5" />
-                            )}
-                          </button>
-                          <button
-                            onClick={() => handleCopyCode(p.id, p.uniqueCode)}
-                            title={t("buttons.copy")}
-                            className="text-slate-400 hover:text-black transition-colors p-0.5"
-                          >
-                            <Copy className="w-3.5 h-3.5" />
-                          </button>
-                          {copiedCodeId === p.id && (
-                            <span className="text-[10px] text-emerald-600 font-sans font-bold">
-                              {t("pilgrims.copied")}
-                            </span>
-                          )}
-                        </div>
-                      </td>
-
                       {/* Statut */}
                       <td className="py-4 px-6 text-center">
                         <StatusBadge
@@ -894,7 +835,7 @@ export const PilgrimsView: React.FC<PilgrimsViewProps> = ({
       {/* Modal Add Pilgrim */}
       {isAddModalOpen && (
         <div className="fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4 z-50">
-          <div className="bg-white border border-slate-100 rounded-2xl shadow-2xl w-full max-w-lg p-6 space-y-5 animate-in fade-in zoom-in-95">
+          <div className="max-lg:max-h-[92dvh] max-lg:overflow-y-auto bg-white border border-slate-100 rounded-2xl shadow-2xl w-full max-w-lg p-6 space-y-5 animate-in fade-in zoom-in-95">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h2 className="font-bold text-slate-900 text-base">
                 {t("pilgrims.add_title")}
@@ -1149,7 +1090,7 @@ export const PilgrimsView: React.FC<PilgrimsViewProps> = ({
       {/* Modal Edit Pilgrim */}
       {editingPilgrim && (
         <div className="fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4 z-50">
-          <div className="bg-white border border-slate-100 rounded-2xl shadow-2xl w-full max-w-lg p-6 space-y-5">
+          <div className="max-lg:max-h-[92dvh] max-lg:overflow-y-auto bg-white border border-slate-100 rounded-2xl shadow-2xl w-full max-w-lg p-6 space-y-5">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h2 className="font-bold text-slate-900 text-base">
                 {t("pilgrims.edit_title")}
@@ -1420,7 +1361,7 @@ export const PilgrimsView: React.FC<PilgrimsViewProps> = ({
       {/* Modal Delete Confirmation */}
       {deletingPilgrimId && (
         <div className="fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4 z-50">
-          <div className="bg-white border border-slate-100 rounded-2xl shadow-xl w-full max-w-md p-6 space-y-4 text-start">
+          <div className="max-lg:max-h-[92dvh] max-lg:overflow-y-auto bg-white border border-slate-100 rounded-2xl shadow-xl w-full max-w-md p-6 space-y-4 text-start">
             <h3 className="font-bold text-slate-900 text-sm">
               {t("pilgrims.delete_title")}
             </h3>
@@ -1715,12 +1656,6 @@ export const PilgrimsView: React.FC<PilgrimsViewProps> = ({
                       className="border border-slate-700 py-2.5 px-2 text-center"
                       style={{ letterSpacing: "normal" }}
                     >
-                      الكود
-                    </th>
-                    <th
-                      className="border border-slate-700 py-2.5 px-2 text-center"
-                      style={{ letterSpacing: "normal" }}
-                    >
                       الحالة
                     </th>
                   </tr>
@@ -1729,7 +1664,7 @@ export const PilgrimsView: React.FC<PilgrimsViewProps> = ({
                   {pagePilgrims.length === 0 ? (
                     <tr>
                       <td
-                        colSpan={10}
+                        colSpan={9}
                         className="py-6 text-center text-slate-400 border border-slate-300"
                         style={{ letterSpacing: "normal" }}
                       >
@@ -1789,12 +1724,6 @@ export const PilgrimsView: React.FC<PilgrimsViewProps> = ({
                             dir="ltr"
                           >
                             {Number(p.unpaidAmount || 0).toLocaleString()} TND
-                          </td>
-                          <td
-                            className="border border-slate-300 py-2 px-2 text-center font-mono text-slate-800 font-semibold"
-                            dir="ltr"
-                          >
-                            {p.uniqueCode}
                           </td>
                           <td className="border border-slate-300 py-2 px-2 text-center">
                             <span

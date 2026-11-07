@@ -18,3 +18,11 @@
   }
 }
 
+
+/* Phone/tablet only: keep table rows on one line and let the table scroll sideways. */
+@media screen and (max-width: 1023px) {
+  main table th,
+  main table td:not([colspan]) {
+    white-space: nowrap;
+  }
+}

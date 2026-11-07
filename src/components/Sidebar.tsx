@@ -22,16 +22,25 @@ import { Language, UserProfile, UserRole, AgencySettings } from "../types";
 import { useTranslation } from "react-i18next";
 
 interface SidebarProps {
+  mobileOpen?: boolean;
+  onMobileClose?: () => void;
   onLogout: () => void;
   lang?: Language;
   currentUser: UserProfile | null;
   agencySettings?: AgencySettings;
 }
 
-export const Sidebar: React.FC<SidebarProps> = ({ onLogout, currentUser, agencySettings }) => {
+export const Sidebar: React.FC<SidebarProps> = ({ onLogout, currentUser, agencySettings, mobileOpen = false, onMobileClose }) => {
   const { t, i18n } = useTranslation();
   const location = useLocation();
-  const [isCollapsed, setIsCollapsed] = useState(false);
+  const [isCollapsedState, setIsCollapsed] = useState(false);
+  // The mobile drawer always shows the full menu.
+  const isCollapsed = isCollapsedState && !mobileOpen;
+
+  // Close the mobile drawer after navigating.
+  useEffect(() => {
+    onMobileClose?.();
+  }, [location.pathname]);
   const isAr = i18n.language === "ar";
   const userRole: UserRole = currentUser?.role || "admin";
 
@@ -142,10 +151,17 @@ export const Sidebar: React.FC<SidebarProps> = ({ onLogout, currentUser, agencyS
   };
 
   return (
+    <>
+    {mobileOpen && (
+      <div
+        className="fixed inset-0 bg-black/40 z-40 lg:hidden print:hidden"
+        onClick={onMobileClose}
+      />
+    )}
     <aside
-      className={`relative bg-white flex flex-col justify-between h-screen sticky top-0 shrink-0 z-30 select-none print:hidden transition-all duration-300 ${
-        isCollapsed ? "w-20" : "w-64"
-      }`}
+      className={`relative bg-white flex flex-col justify-between h-screen sticky top-0 shrink-0 z-30 select-none print:hidden transition-all duration-300 max-lg:fixed max-lg:inset-y-0 max-lg:start-0 max-lg:z-50 max-lg:h-dvh ${
+        mobileOpen ? "max-lg:shadow-2xl" : "max-lg:ltr:-translate-x-full max-lg:rtl:translate-x-full"
+      } ${isCollapsed ? "w-20" : "w-64"}`}
     >
       <button
         onClick={toggleSidebar}
@@ -153,7 +169,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onLogout, currentUser, agencyS
         aria-label={isCollapsed ? t("sidebar.expand") : t("sidebar.collapse")}
         className={`absolute top-1/2 -translate-y-1/2 ${
           isAr ? "-left-3.5" : "-right-3.5"
-        } flex items-center justify-center bg-white border border-slate-200 rounded-full p-1 shadow-md hover:bg-slate-50 transition-colors cursor-pointer z-40`}
+        } hidden lg:flex items-center justify-center bg-white border border-slate-200 rounded-full p-1 shadow-md hover:bg-slate-50 transition-colors cursor-pointer z-40`}
       >
         {renderCollapseIcon()}
       </button>
@@ -418,5 +434,6 @@ export const Sidebar: React.FC<SidebarProps> = ({ onLogout, currentUser, agencyS
         </div>
       </div>
     </aside>
+    </>
   );
 };

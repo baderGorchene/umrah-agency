@@ -448,7 +448,7 @@ export const UsersManagementSection: React.FC<UsersManagementSectionProps> = () 
       {isModalOpen && (
         <div className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div 
-            className="bg-white border border-slate-100 rounded-3xl shadow-2xl w-full max-w-md p-6 space-y-5 animate-in fade-in zoom-in-95 duration-200"
+            className="max-lg:max-h-[92dvh] max-lg:overflow-y-auto bg-white border border-slate-100 rounded-3xl shadow-2xl w-full max-w-md p-6 space-y-5 animate-in fade-in zoom-in-95 duration-200"
           >
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h3 className="font-bold text-slate-900 text-base flex items-center gap-2">

@@ -120,7 +120,13 @@ export const PassportScannerModal: React.FC<PassportScannerModalProps> = ({
     setError(null);
     setCrop(undefined);
     setCompletedCrop(undefined);
+    setIsCropOpen(false);
   };
+
+  // Start from scratch every time the modal is closed (cancel, X, or after import).
+  useEffect(() => {
+    if (!isOpen) resetScanState();
+  }, [isOpen]);
 
   const handleFileChange = (file: File) => {
     const isImage = file.type.startsWith("image/");

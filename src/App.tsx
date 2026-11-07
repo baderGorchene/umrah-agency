@@ -128,6 +128,7 @@ export default function App() {
   const [currentUser, setCurrentUser] = useState<UserProfile | null>(null);
   const [, setJwtToken] = useState<string | null>(null);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const [lang, setLang] = useState<Language>(() => {
     try {
@@ -490,8 +491,8 @@ export default function App() {
         title: lang === "FR" ? "Nouveau Pèlerin" : "معتمر جديد",
         message:
           lang === "FR"
-            ? `Le pèlerin ${created.nameLatin || created.nameArabic || "pèlerin"} a été ajouté (${created.uniqueCode})`
-            : `تمت إضافة المعتمر ${created.nameArabic || created.nameLatin || "المعتمر"} وتوليد الكود ${created.uniqueCode}`,
+            ? `Le pèlerin ${created.nameLatin || created.nameArabic || "pèlerin"} a été ajouté`
+            : `تمت إضافة المعتمر ${created.nameArabic || created.nameLatin || "المعتمر"}`,
         read: false,
         type: "trip" as const,
       };
@@ -735,6 +736,8 @@ export default function App() {
         lang={lang}
         currentUser={currentUser}
         agencySettings={agencySettings}
+        mobileOpen={isMobileMenuOpen}
+        onMobileClose={() => setIsMobileMenuOpen(false)}
       />
 
       {/* Main Container */}
@@ -752,10 +755,11 @@ export default function App() {
           trips={trips}
           onSelectSearchResult={handleSelectSearchResult}
           currentUser={currentUser}
+          onOpenMenu={() => setIsMobileMenuOpen(true)}
         />
 
         {/* Dynamic Router Page Views */}
-        <main className="p-6 md:p-8 max-w-7xl w-full mx-auto flex-1">
+        <main className="p-3 sm:p-6 md:p-8 max-w-7xl w-full mx-auto flex-1">
           <Suspense
             fallback={
               <div className="flex items-center justify-center py-24">

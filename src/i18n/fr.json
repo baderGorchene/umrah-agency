@@ -101,6 +101,7 @@
     "payment_now": "Montant de ce Versement (TND)",
     "new_total_paid": "Nouveau Total Payé (TND)",
     "remaining_unpaid": "Montant Restant Non Payé (TND)",
+    "payment_method": "Mode de Règlement",
     "update_pilgrim_db": "Mettre à jour dans la base",
     "update_and_print": "Enregistrer & Imprimer le Reçu",
     "updating": "Enregistrement en cours...",

@@ -1168,7 +1168,7 @@ Lisez fidèlement le document fourni et extrayez TOUTES les informations textuel
       {/* MANUAL ENTRY / EDIT MODAL */}
       {isManualModalOpen && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 z-50 overflow-y-auto">
-          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden border border-slate-100 animate-in zoom-in-95 duration-200">
+          <div className="max-lg:max-h-[92dvh] max-lg:overflow-y-auto bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden border border-slate-100 animate-in zoom-in-95 duration-200">
             <div className="bg-slate-900 text-white p-5 flex items-center justify-between">
               <h3 className="text-sm font-bold">
                 {editingEntry
@@ -1342,7 +1342,7 @@ Lisez fidèlement le document fourni et extrayez TOUTES les informations textuel
       {/* INSPECT DETAILS MODAL */}
       {inspectingEntry && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 z-50 overflow-y-auto">
-          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden border border-slate-100 animate-in zoom-in-95 duration-200">
+          <div className="max-lg:max-h-[92dvh] max-lg:overflow-y-auto bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden border border-slate-100 animate-in zoom-in-95 duration-200">
             <div className="bg-slate-900 text-white p-5 flex items-center justify-between">
               <h3 className="text-sm font-bold flex items-center gap-2">
                 <Scan className="w-4 h-4 text-amber-400" />
@@ -1451,7 +1451,7 @@ Lisez fidèlement le document fourni et extrayez TOUTES les informations textuel
       {/* TRANSFER TO PILGRIM MODAL */}
       {transferringEntry && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 z-50 overflow-y-auto">
-          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden border border-slate-100 animate-in zoom-in-95 duration-200">
+          <div className="max-lg:max-h-[92dvh] max-lg:overflow-y-auto bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden border border-slate-100 animate-in zoom-in-95 duration-200">
             <div className="bg-slate-900 text-white p-5 flex items-center justify-between">
               <h3 className="text-sm font-bold flex items-center gap-2">
                 <UserPlus className="w-4 h-4 text-emerald-400" />
@@ -1512,7 +1512,7 @@ Lisez fidèlement le document fourni et extrayez TOUTES les informations textuel
       {/* DELETE CONFIRMATION MODAL */}
       {deletingId && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 z-50">
-          <div className="bg-white rounded-2xl shadow-2xl p-6 max-w-sm w-full border border-slate-100 space-y-4 animate-in zoom-in-95 duration-200 text-center">
+          <div className="max-lg:max-h-[92dvh] max-lg:overflow-y-auto bg-white rounded-2xl shadow-2xl p-6 max-w-sm w-full border border-slate-100 space-y-4 animate-in zoom-in-95 duration-200 text-center">
             <div className="w-12 h-12 rounded-full bg-red-100 text-red-600 flex items-center justify-center mx-auto">
               <Trash2 className="w-6 h-6" />
             </div>

@@ -1,10 +1,11 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Search, Bell, Shield, Key } from "lucide-react";
+import { Search, Bell, Shield, Key, Menu } from "lucide-react";
 import { Language, Pilgrim, Staff, Trip, UserProfile } from "../types";
 import { useTranslation } from "react-i18next";
 
 interface TopBarProps {
+  onOpenMenu?: () => void;
   lang: Language;
   onLanguageToggle: () => void;
   onOpenSecurityModal: () => void;
@@ -31,6 +32,7 @@ export const TopBar: React.FC<TopBarProps> = ({
   trips,
   onSelectSearchResult,
   currentUser,
+  onOpenMenu,
 }) => {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -77,9 +79,16 @@ export const TopBar: React.FC<TopBarProps> = ({
   const roleLabel = roleLabels[currentUser?.role || "admin"];
 
   return (
-    <header className="h-16 bg-white border-b border-slate-100 px-6 flex items-center justify-between sticky top-0 z-20 print:hidden">
+    <header className="h-16 bg-white border-b border-slate-100 px-3 sm:px-6 gap-2 flex items-center justify-between sticky top-0 z-20 print:hidden">
+      <button
+        onClick={onOpenMenu}
+        aria-label="Menu"
+        className="lg:hidden p-2 -ms-1 text-slate-700 hover:bg-slate-100 rounded-full shrink-0"
+      >
+        <Menu className="w-5 h-5" />
+      </button>
       {/* Global Search Bar */}
-      <div className="relative w-96">
+      <div className="relative flex-1 min-w-0 lg:flex-none lg:w-96">
         <div className="relative flex items-center">
           <Search className="w-4 h-4 text-slate-400 absolute left-3 rtl:left-auto rtl:right-3 pointer-events-none" />
           <input
@@ -137,9 +146,6 @@ export const TopBar: React.FC<TopBarProps> = ({
                             </span>
                           )}
                         </div>
-                        <span className="bg-slate-100 text-slate-600 text-[10px] px-1.5 py-0.5 rounded font-mono">
-                          {p.uniqueCode}
-                        </span>
                       </div>
                     ))}
                   </div>
@@ -205,7 +211,7 @@ export const TopBar: React.FC<TopBarProps> = ({
       </div>
 
       {/* Right Controls */}
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-1 sm:gap-3 shrink-0">
         {/* JWT Session Badge */}
         <div className="hidden md:flex items-center gap-1.5 px-3 py-1 bg-amber-50 border border-amber-200/80 rounded-full text-amber-900 text-xs font-semibold shadow-2xs">
           <Key className="w-3.5 h-3.5 text-amber-600" />

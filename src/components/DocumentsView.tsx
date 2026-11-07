@@ -729,9 +729,6 @@ export const DocumentsView: React.FC<DocumentsViewProps> = ({
                       {t("pilgrims.table_header_pilgrim")}
                     </th>
                     <th className="p-2 border-r border-slate-200">Passeport</th>
-                    <th className="p-2 border-r border-slate-200 text-center">
-                      Code Unique
-                    </th>
                     <th className="p-2 text-center">
                       {t("documents.emargement")}
                     </th>
@@ -748,9 +745,6 @@ export const DocumentsView: React.FC<DocumentsViewProps> = ({
                       </td>
                       <td className="p-2 border-r border-slate-200 font-mono">
                         {p.passportNumber || "N2891048"}
-                      </td>
-                      <td className="p-2 border-r border-slate-200 font-mono text-center font-bold">
-                        {p.uniqueCode}
                       </td>
                       <td className="p-2 text-center text-slate-300">
                         ____________
@@ -1092,7 +1086,7 @@ export const DocumentsView: React.FC<DocumentsViewProps> = ({
 
                 <div className="space-y-1">
                   <label className="text-[11px] font-semibold text-slate-700">
-                    Mode de Règlement
+                    {t("documents.payment_method")}
                   </label>
                   <select
                     value={receiptForm.paymentMethod}
@@ -1178,14 +1172,6 @@ export const DocumentsView: React.FC<DocumentsViewProps> = ({
                 </div>
                 <div>
                   <span className="font-semibold text-slate-500">
-                    الرمز الفريد / Code :
-                  </span>{" "}
-                  <span className="font-mono font-bold">
-                    {receiptForm.uniqueCode || "—"}
-                  </span>
-                </div>
-                <div>
-                  <span className="font-semibold text-slate-500">
                     جواز السفر / N° Pass :
                   </span>{" "}
                   <span className="font-mono font-bold">
@@ -1228,24 +1214,8 @@ export const DocumentsView: React.FC<DocumentsViewProps> = ({
                     </td>
                   </tr>
                   <tr className="border-b border-slate-200">
-                    <td className="p-2.5 font-semibold bg-slate-50">
-                      {t("documents.new_total_paid")}
-                    </td>
-                    <td className="p-2.5 font-bold font-mono text-emerald-700">
-                      {Number(receiptForm.newTotalPaid).toLocaleString()} TND
-                    </td>
-                  </tr>
-                  <tr className="bg-amber-50/50 border-b border-slate-200">
-                    <td className="p-2.5 font-bold text-amber-900">
-                      {t("documents.remaining_unpaid")}
-                    </td>
-                    <td className="p-2.5 font-bold font-mono text-amber-800 text-sm">
-                      {Number(receiptForm.remainingUnpaid).toLocaleString()} TND
-                    </td>
-                  </tr>
-                  <tr className="border-b border-slate-200">
                     <td className="p-2 font-semibold bg-slate-50">
-                      Mode de Règlement
+                      {t("documents.payment_method")}
                     </td>
                     <td className="p-2 font-medium">
                       {receiptForm.paymentMethod}
@@ -1902,9 +1872,6 @@ export const DocumentsView: React.FC<DocumentsViewProps> = ({
                   <p className="text-[11px] text-slate-500 dir-rtl">
                     {selectedTrip?.name}
                   </p>
-                  <div className="mt-1 px-3 py-1 bg-slate-900 text-white rounded-lg text-xs font-mono font-bold tracking-widest">
-                    {p.uniqueCode}
-                  </div>
                   {p.passportNumber && (
                     <p className="text-[10px] text-slate-400 font-mono">
                       {p.passportNumber}
@@ -1979,9 +1946,6 @@ export const DocumentsView: React.FC<DocumentsViewProps> = ({
                   <p className="text-[11px] text-slate-500 dir-rtl">
                     {selectedTrip?.name}
                   </p>
-                  <div className="mt-1 px-4 py-1.5 bg-amber-500 text-slate-950 rounded-lg text-sm font-mono font-extrabold tracking-widest">
-                    {p.uniqueCode}
-                  </div>
                 </div>
               ))}
             </div>

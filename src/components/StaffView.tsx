@@ -330,7 +330,7 @@ export const StaffView: React.FC<StaffViewProps> = ({
       {/* Modal Add Staff */}
       {isAddModalOpen && (
         <div className="fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4 z-50">
-          <div className="bg-white border border-slate-100 rounded-2xl shadow-2xl w-full max-w-lg p-6 space-y-5">
+          <div className="max-lg:max-h-[92dvh] max-lg:overflow-y-auto bg-white border border-slate-100 rounded-2xl shadow-2xl w-full max-w-lg p-6 space-y-5">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h2 className="font-bold text-slate-900 text-base">
                 {t("staff.create_title")}
@@ -523,7 +523,7 @@ export const StaffView: React.FC<StaffViewProps> = ({
       {/* Edit Staff Modal */}
       {editingStaff && (
         <div className="fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4 z-50">
-          <div className="bg-white border border-slate-100 rounded-2xl shadow-2xl w-full max-w-lg p-6 space-y-5">
+          <div className="max-lg:max-h-[92dvh] max-lg:overflow-y-auto bg-white border border-slate-100 rounded-2xl shadow-2xl w-full max-w-lg p-6 space-y-5">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h2 className="font-bold text-slate-900 text-base">
                 {t("staff.edit_title")}
@@ -699,7 +699,7 @@ export const StaffView: React.FC<StaffViewProps> = ({
       {/* Delete Confirmation */}
       {deletingStaffId && (
         <div className="fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4 z-50">
-          <div className="bg-white border border-slate-100 rounded-2xl shadow-xl w-full max-w-md p-6 space-y-4">
+          <div className="max-lg:max-h-[92dvh] max-lg:overflow-y-auto bg-white border border-slate-100 rounded-2xl shadow-xl w-full max-w-md p-6 space-y-4">
             <h3 className="font-bold text-slate-900 text-sm">
               {t("staff.delete_title")}
             </h3>

@@ -772,7 +772,7 @@ export const QrCenterView: React.FC<QrCenterViewProps> = ({
       {/* Template Selector Modal */}
       {isTemplateModalOpen && (
         <div className="fixed inset-0 bg-black/45 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-          <div className="w-full max-w-3xl rounded-[28px] border border-slate-100 bg-white shadow-2xl overflow-hidden">
+          <div className="max-lg:max-h-[92dvh] max-lg:overflow-y-auto w-full max-w-3xl rounded-[28px] border border-slate-100 bg-white shadow-2xl overflow-hidden">
             <div className="flex items-center justify-between border-b border-slate-100 bg-slate-50 px-6 py-4">
               <div>
                 <h2 className="font-bold text-slate-900 text-base">
