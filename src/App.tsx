@@ -326,6 +326,7 @@ export default function App() {
         if (
           path === "/" ||
           path === "/pilgrims" ||
+          path === "/passports" ||
           path === "/staff" ||
           path === "/trips" ||
           path === "/qr-center" ||
@@ -822,6 +823,7 @@ export default function App() {
                     <PassportsView
                       lang={lang}
                       passports={passports}
+                      pilgrims={pilgrims}
                       onAddPassport={handleAddPassport}
                       onEditPassport={handleEditPassport}
                       onDeletePassport={handleDeletePassport}

@@ -44,6 +44,7 @@ import {
 interface PassportsViewProps {
   lang?: Language;
   passports: PassportEntry[];
+  pilgrims?: Pilgrim[];
   onAddPassport: (entry: Omit<PassportEntry, "id" | "scannedAt">) => {
     success: boolean;
     duplicate?: boolean;
@@ -65,6 +66,7 @@ interface PassportsViewProps {
 
 export const PassportsView: React.FC<PassportsViewProps> = ({
   passports,
+  pilgrims = [],
   onAddPassport,
   onEditPassport,
   onDeletePassport,
@@ -77,6 +79,7 @@ export const PassportsView: React.FC<PassportsViewProps> = ({
   const [searchQuery, setSearchQuery] = useState("");
   const [genderFilter, setGenderFilter] = useState<string>("ALL");
   const [expiryFilter, setExpiryFilter] = useState<string>("ALL");
+  const [tripFilter, setTripFilter] = useState<string>("ALL");
   const [sortField, setSortField] = useState<keyof PassportEntry>("scannedAt");
   const [sortAsc, setSortAsc] = useState<boolean>(false);
 
@@ -390,6 +393,18 @@ Lisez fidèlement le document fourni et extrayez TOUTES les informations textuel
     }
   };
 
+  const tripIdsByPassport = useMemo(() => {
+    const map = new Map<string, Set<string>>();
+    for (const pilgrim of pilgrims) {
+      const normalizedPassport = pilgrim.passportNumber?.trim().toUpperCase();
+      if (!normalizedPassport || !pilgrim.tripId) continue;
+      const set = map.get(normalizedPassport) ?? new Set<string>();
+      set.add(pilgrim.tripId);
+      map.set(normalizedPassport, set);
+    }
+    return map;
+  }, [pilgrims]);
+
   const filteredPassports = useMemo(() => {
     return passports
       .filter((entry) => {
@@ -414,7 +429,14 @@ Lisez fidèlement le document fourni et extrayez TOUTES les informations textuel
           matchesExpiry = expStatus === expiryFilter;
         }
 
-        return matchesQuery && matchesGender && matchesExpiry;
+        const matchesTrip =
+          tripFilter === "ALL" ||
+          (tripIdsByPassport
+            .get(entry.passportNumber.trim().toUpperCase())
+            ?.has(tripFilter) ??
+            false);
+
+        return matchesQuery && matchesGender && matchesExpiry && matchesTrip;
       })
       .sort((a, b) => {
         let valA = a[sortField] || "";
@@ -426,7 +448,16 @@ Lisez fidèlement le document fourni et extrayez TOUTES les informations textuel
         if (valA > valB) return sortAsc ? 1 : -1;
         return 0;
       });
-  }, [passports, searchQuery, genderFilter, expiryFilter, sortField, sortAsc]);
+  }, [
+    passports,
+    searchQuery,
+    genderFilter,
+    expiryFilter,
+    tripFilter,
+    tripIdsByPassport,
+    sortField,
+    sortAsc,
+  ]);
 
   const stats = useMemo(() => {
     const total = passports.length;
@@ -874,6 +905,19 @@ Lisez fidèlement le document fourni et extrayez TOUTES les informations textuel
               <option value="valid">{t("passports.valid_more_6m")}</option>
               <option value="warning">{t("passports.expire_soon_6m")}</option>
               <option value="expired">{t("passports.expired")}</option>
+            </select>
+
+            <select
+              value={tripFilter}
+              onChange={(e) => setTripFilter(e.target.value)}
+              className="text-xs font-medium rounded-xl border border-slate-200 bg-white px-3 py-2 text-slate-700 focus:outline-none focus:border-black cursor-pointer shadow-2xs"
+            >
+              <option value="ALL">{t("pilgrims.all_trips")}</option>
+              {trips.map((trip) => (
+                <option key={trip.id} value={trip.id}>
+                  {trip.name}
+                </option>
+              ))}
             </select>
 
             <button
